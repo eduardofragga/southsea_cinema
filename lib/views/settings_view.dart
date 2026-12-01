@@ -4,10 +4,14 @@ import 'package:southsea_cinema/widgets/primary_button.dart';
 
 class SettingsView extends StatefulWidget {
   final SharedPreferencesAsync? preferences;
+  final ThemeMode themeMode;
+  final Future<void> Function(ThemeMode)? onThemeModeChanged;
 
   const SettingsView({
     super.key,
     this.preferences,
+    this.themeMode = ThemeMode.dark,
+    this.onThemeModeChanged,
   });
 
   @override
@@ -16,6 +20,8 @@ class SettingsView extends StatefulWidget {
 
 class _SettingsViewState extends State<SettingsView> {
   final _formKey = GlobalKey<FormState>();
+
+  late ThemeMode _themeMode;
 
   final _nameController = TextEditingController(text: 'Alex Morgan');
   final _emailController = TextEditingController(
@@ -34,6 +40,7 @@ class _SettingsViewState extends State<SettingsView> {
   @override
   void initState() {
     super.initState();
+    _themeMode = widget.themeMode;
 
     if (widget.preferences != null) {
       _preferences = widget.preferences!;
@@ -42,6 +49,33 @@ class _SettingsViewState extends State<SettingsView> {
     }
 
     _loadProfile();
+  }
+
+  @override
+  void didUpdateWidget(covariant SettingsView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.themeMode != widget.themeMode) {
+      _themeMode = widget.themeMode;
+    }
+  }
+
+  Future<void> _changeThemeMode(bool darkModeEnabled) async {
+    ThemeMode themeMode;
+
+    if (darkModeEnabled) {
+      themeMode = ThemeMode.dark;
+    } else {
+      themeMode = ThemeMode.light;
+    }
+
+    setState(() {
+      _themeMode = themeMode;
+    });
+
+    if (widget.onThemeModeChanged != null) {
+      await widget.onThemeModeChanged!(themeMode);
+    }
   }
 
   Future<void> _loadProfile() async {
@@ -107,6 +141,12 @@ class _SettingsViewState extends State<SettingsView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              SwitchListTile(
+                title: const Text('Dark Mode'),
+                value: _themeMode == ThemeMode.dark,
+                onChanged: _changeThemeMode,
+              ),
+              const SizedBox(height: 8),
               const Text('Customer Profile'),
               const SizedBox(height: 16),
               TextFormField(

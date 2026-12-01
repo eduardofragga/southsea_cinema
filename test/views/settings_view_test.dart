@@ -110,4 +110,28 @@ void main() {
       true,
     );
   });
+
+  testWidgets('Dark mode setting changes the selected theme', (tester) async {
+    ThemeMode? selectedTheme;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SettingsView(
+          themeMode: ThemeMode.dark,
+          onThemeModeChanged: (themeMode) async {
+            selectedTheme = themeMode;
+          },
+        ),
+      ),
+    );
+
+    await tester.tap(find.byType(SwitchListTile));
+    await tester.pumpAndSettle();
+
+    expect(selectedTheme, ThemeMode.light);
+    expect(
+      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+      false,
+    );
+  });
 }
