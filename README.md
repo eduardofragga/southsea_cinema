@@ -95,6 +95,18 @@ Run all unit and widget tests from the project directory:
 flutter test
 ```
 
-The project currently has 44 passing automated tests. They cover models,
-repositories, SQLite bookings, settings, and app widgets, including database
-migration and transaction rollback when saving a booking item fails.
+The project currently has 49 passing automated tests, up from 44. They cover
+models, repositories, SQLite bookings, settings, and app widgets, including
+database migration and transaction rollback when saving a booking item fails.
+Additional tests cover:
+
+- Adding multiple quantities of the same movie.
+- Navigation drawer options and closing the drawer.
+- Navigating to the basket and settings pages.
+
+Test coverage increased from 89.90% to 96.04%, an improvement of 6.14
+percentage points. Measure coverage with:
+
+```bash
+flutter test --coverage
+```
