@@ -4,6 +4,7 @@ import 'package:southsea_cinema/views/home_view.dart';
 import 'package:southsea_cinema/views/basket_view.dart';
 import 'package:southsea_cinema/views/settings_view.dart';
 import 'package:southsea_cinema/repositories/basket_repository.dart';
+import 'package:southsea_cinema/database/cinema_db.dart';
 
 void main() {
   runApp(const SouthseaCinemaApp());
@@ -15,6 +16,7 @@ class SouthseaCinemaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final basketRepository = BasketRepository();
+    final cinemaDatabase = CinemaDatabase();
 
     return MaterialApp(
       title: "Southsea Cinema & Arts Centre",
@@ -40,6 +42,7 @@ class SouthseaCinemaApp extends StatelessWidget {
             ),
         '/basket': (context) => BasketView(
               basketRepository: basketRepository,
+              cinemaDatabase: cinemaDatabase,
             ),
         '/settings': (context) => const SettingsView(),
       },
