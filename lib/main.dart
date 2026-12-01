@@ -24,6 +24,7 @@ class SouthseaCinemaApp extends StatelessWidget {
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: cinemaBackground,
         colorScheme: ColorScheme.fromSeed(
+          brightness: Brightness.dark,
           seedColor: cinemaBrand,
           primary: cinemaBrand,
           surface: cinemaSurface,
