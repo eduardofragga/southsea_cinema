@@ -3,6 +3,7 @@ import 'package:southsea_cinema/repositories/basket_repository.dart';
 import 'package:southsea_cinema/widgets/primary_button.dart';
 import 'package:southsea_cinema/database/cinema_db.dart';
 import 'package:southsea_cinema/models/booking.dart';
+import 'package:southsea_cinema/models/booking_item.dart';
 
 class BasketView extends StatefulWidget {
   final BasketRepository basketRepository;
@@ -50,9 +51,18 @@ class _BasketViewState extends State<BasketView> {
 
     final tickets = widget.basketRepository.getTickets();
     final List<String> items = [];
+    final List<BookingItem> bookingItems = [];
 
     for (final entry in tickets.entries) {
       items.add('${entry.value} × ${entry.key.title}');
+
+      bookingItems.add(
+        BookingItem(
+          title: entry.key.title,
+          quantity: entry.value,
+          price: entry.key.ticketPrice,
+        ),
+      );
     }
 
     try {
@@ -63,6 +73,7 @@ class _BasketViewState extends State<BasketView> {
         summary: items.join(', '),
         total: widget.basketRepository.getTotal(),
         date: DateTime.now(),
+        items: bookingItems,
       );
 
       await widget.cinemaDatabase.saveBooking(booking);
@@ -170,12 +181,29 @@ class _BasketViewState extends State<BasketView> {
             )
           else
             for (final booking in _bookings)
-              ListTile(
-                title: Text('Booking ${booking.bookingNumber}'),
-                subtitle: Text(booking.summary),
-                trailing: Text(
-                  '£${booking.total.toStringAsFixed(2)}',
-                ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ListTile(
+                    title: Text('Booking ${booking.bookingNumber}'),
+                    subtitle:
+                        booking.items.isEmpty ? Text(booking.summary) : null,
+                    trailing: Text(
+                      '£${booking.total.toStringAsFixed(2)}',
+                    ),
+                  ),
+                  for (final item in booking.items)
+                    ListTile(
+                      title: Text(item.title),
+                      subtitle: Text(
+                        '${item.quantity} ticket(s) × £${item.price.toStringAsFixed(2)}',
+                      ),
+                      trailing: Text(
+                        '£${item.lineTotal.toStringAsFixed(2)}',
+                      ),
+                    ),
+                  const Divider(),
+                ],
               ),
         ],
       ),

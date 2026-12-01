@@ -1,9 +1,12 @@
+import 'package:southsea_cinema/models/booking_item.dart';
+
 class Booking {
   final int? id;
   final int bookingNumber;
   final String summary;
   final double total;
   final DateTime date;
+  final List<BookingItem> items;
 
   const Booking({
     this.id,
@@ -11,6 +14,7 @@ class Booking {
     required this.summary,
     required this.total,
     required this.date,
+    this.items = const [],
   });
 
   Map<String, dynamic> toMap() {
@@ -23,13 +27,17 @@ class Booking {
     };
   }
 
-  factory Booking.fromMap(Map<String, dynamic> map) {
+  factory Booking.fromMap(
+    Map<String, dynamic> map, {
+    List<BookingItem> items = const [],
+  }) {
     return Booking(
       id: map['id'],
       bookingNumber: map['bookingNumber'],
       summary: map['summary'],
       total: (map['total'] as num).toDouble(),
       date: DateTime.parse(map['date']),
+      items: items,
     );
   }
 }

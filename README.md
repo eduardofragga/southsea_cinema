@@ -9,7 +9,7 @@ a ticket basket, booking history, customer settings, and light and dark themes.
 - Browse movies loaded from `assets/data/movies.json`.
 - View movie details and select a ticket quantity.
 - Add tickets to a basket, remove them, and view the basket total.
-- Check out the basket and view past bookings.
+- Check out the basket and view past bookings with their booking items.
 - Edit and save customer profile details and email news preferences.
 - Switch between light and dark themes. Dark mode is the default.
 - Navigate between the home, basket, and settings screens.
@@ -45,10 +45,18 @@ You can also run `flutter run` and select an available Android device.
 ### SQLite Bookings
 
 The app uses the `sqflite` package and a local SQLite database named
-`cinema.db`. The database stores booking numbers, booking summaries, totals,
-and dates. Checking out saves the current basket as a booking, and the basket
-screen displays saved past bookings. The database is created on first use and
-is kept on the device between app launches.
+`cinema.db`. Booking details are stored in the `bookings` table. Each film,
+quantity, and ticket price is stored in a related `booking_items` table.
+Checking out saves the booking and all its items in one database transaction.
+If an item cannot be saved, the transaction rolls back so an incomplete
+booking is not left in the database.
+
+The database uses schema version 2. When an existing version 1 database is
+opened, it is migrated by adding the `booking_items` table without deleting
+existing bookings. Older bookings keep their original summaries and display
+those summaries when they have no individual items. Newer bookings display
+each film, its quantity and ticket price, and its line total. The database is
+created on first use and is kept on the device between app launches.
 
 ### Customer Profile and Theme
 
@@ -87,5 +95,6 @@ Run all unit and widget tests from the project directory:
 flutter test
 ```
 
-The tests cover models, repositories, SQLite bookings, settings, and app
-widgets.
+The project currently has 44 passing automated tests. They cover models,
+repositories, SQLite bookings, settings, and app widgets, including database
+migration and transaction rollback when saving a booking item fails.
