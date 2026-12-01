@@ -128,6 +128,7 @@ class _BasketViewState extends State<BasketView> {
                       '£${(entry.key.ticketPrice * entry.value).toStringAsFixed(2)}',
                     ),
                     IconButton(
+                      key: Key('delete-${entry.key.id}'),
                       icon: const Icon(Icons.delete),
                       onPressed: () {
                         if (!_isCheckingOut) {

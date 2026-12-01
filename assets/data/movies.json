@@ -1,4 +1,3 @@
-
 [
   {
     "id": "the-intern",
@@ -19,5 +18,15 @@
     "runtime": "2h 12min",
     "ticketPrice": 7.50,
     "posterPath": "assets/images/johncarter.jpg"
+  },
+  {
+    "id": "home-alone",
+    "title": "Home Alone",
+    "ageRating": "PG",
+    "synopsis": "An eight-year-old boy is accidentally left home alone during Christmas and must defend his house against two burglars.",
+    "screeningTime": "16:00",
+    "runtime": "1h 43min",
+    "ticketPrice": 7.50,
+    "posterPath": "assets/images/homealone.jpg"
   }
 ]

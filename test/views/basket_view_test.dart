@@ -178,4 +178,49 @@ void main() {
     expect(find.text('Past Bookings'), findsOneWidget);
     expect(find.text('No past bookings'), findsOneWidget);
   });
+
+  // Advanced exercise: remove the middle film.
+  testWidgets('Removing the middle film keeps the other two',
+      (WidgetTester tester) async {
+    final basket = BasketRepository();
+    final database = TestCinemaDatabase();
+
+    final movies = await tester.runAsync(() async {
+      return await MovieRepository().getMovies();
+    });
+
+    final firstMovie = movies![0];
+    final middleMovie = movies[1];
+    final lastMovie = movies[2];
+
+    basket.addTickets(firstMovie, 1);
+    basket.addTickets(middleMovie, 1);
+    basket.addTickets(lastMovie, 1);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: BasketView(
+          basketRepository: basket,
+          cinemaDatabase: database,
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.text(firstMovie.title), findsOneWidget);
+    expect(find.text(middleMovie.title), findsOneWidget);
+    expect(find.text(lastMovie.title), findsOneWidget);
+
+    await tester.tap(
+      find.byKey(Key('delete-${middleMovie.id}')),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.text(firstMovie.title), findsOneWidget);
+    expect(find.text(middleMovie.title), findsNothing);
+    expect(find.text(lastMovie.title), findsOneWidget);
+    expect(basket.getTickets().length, 2);
+  });
 }

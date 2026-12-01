@@ -10,11 +10,13 @@ void main() {
 
       final movies = await repository.getMovies();
 
-      expect(movies.length, 2);
+      expect(movies.length, 3);
       expect(movies[0].id, 'the-intern');
       expect(movies[0].title, 'The Intern');
       expect(movies[1].id, 'john-carter');
       expect(movies[1].title, 'John Carter');
+      expect(movies[2].id, 'home-alone');
+      expect(movies[2].title, 'Home Alone');
     });
 
     test('returns a movie when its ID exists', () async {
