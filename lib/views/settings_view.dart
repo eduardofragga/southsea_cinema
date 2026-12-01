@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:southsea_cinema/widgets/primary_button.dart';
@@ -110,7 +109,6 @@ class _SettingsViewState extends State<SettingsView> {
             children: [
               const Text('Customer Profile'),
               const SizedBox(height: 16),
-
               TextFormField(
                 controller: _nameController,
                 decoration: const InputDecoration(
@@ -123,7 +121,6 @@ class _SettingsViewState extends State<SettingsView> {
                   return null;
                 },
               ),
-
               TextFormField(
                 controller: _emailController,
                 decoration: const InputDecoration(
@@ -138,21 +135,18 @@ class _SettingsViewState extends State<SettingsView> {
                   return null;
                 },
               ),
-
               TextFormField(
                 controller: _phoneController,
                 decoration: const InputDecoration(
                   labelText: 'Phone Number',
                 ),
               ),
-
               TextFormField(
                 controller: _addressController,
                 decoration: const InputDecoration(
                   labelText: 'Address',
                 ),
               ),
-
               CheckboxListTile(
                 title: const Text('Receive email news'),
                 value: _emailNews,
@@ -168,16 +162,12 @@ class _SettingsViewState extends State<SettingsView> {
                   });
                 },
               ),
-
               const SizedBox(height: 16),
-
               PrimaryButton(
                 label: 'Save Profile',
                 onPressed: _saveProfile,
               ),
-
-              if (_profileSaved)
-                const Text('Profile saved'),
+              if (_profileSaved) const Text('Profile saved'),
             ],
           ),
         ),
